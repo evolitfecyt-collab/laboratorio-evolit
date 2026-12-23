@@ -1,0 +1,7 @@
+Modelos 3D de la colección. Cada ficha usa dos archivos con el mismo nombre:
+
+  .glb    visor 3D y realidad aumentada en Android
+  .usdz   realidad aumentada en iPhone y iPad
+
+demo.glb es una pieza de demostración, NO un espécimen. No la borres: la
+aplicación la muestra, rotulada, si falta el modelo de alguna ficha.
