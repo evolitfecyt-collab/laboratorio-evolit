@@ -1,0 +1,28 @@
+SOFTWARE Y TIPOGRAFÍAS INCLUIDOS
+
+model-viewer 4.4.0 (Google) ............ Apache License 2.0
+three.js y descodificadores Basis ...... MIT / Apache License 2.0
+Draco (Google) ......................... Apache License 2.0
+glTF-Transform (Don McCurdy) ........... MIT
+meshoptimizer (Arseny Kapoulkine) ...... MIT
+qrcode-generator (Kazuhiko Arase) ...... MIT
+Alegreya y Alegreya Sans (Huerta Tipográfica) ... SIL Open Font License 1.1
+
+La palabra «QR Code» es una marca registrada de DENSO WAVE INCORPORATED.
+
+MODELOS 3D (versiones adaptadas: menos polígonos, escala y orientación)
+
+Allosaurus skull and jaw. — S. Lautenschlager / ramon.gonzalez.cabrera — CC BY 4.0
+  https://sketchfab.com/3d-models/allosaurus-skull-and-jaw-703839dcc16f4b1fb4dc14bf9d3144c6
+  (también en imagenes/portada.webp)
+Raven Skull - Clean scan — Kapoff, a partir de University of Dundee Museum Collections — CC BY 4.0
+  https://sketchfab.com/3d-models/raven-skull-clean-scan-c13aa4ce75764bb1bb67028ee2d97e44
+Saltwater Crocodile Skull — University of Dundee Museum Collections — CC BY-NC-SA 4.0
+  https://sketchfab.com/3d-models/saltwater-crocodile-skull-7ab8c721e8724897a6d1b8b9c54d4016
+  Uso no comercial. La versión adaptada y su miniatura se comparten con esta misma licencia.
+Skull of Timon lepidus (ocellated lizard) — GigaScience — CC BY 4.0
+  https://sketchfab.com/3d-models/skull-of-timon-lepidus-ocellated-lizard-b25b9ab5fbf54f759a1460b5838d406c
+Archaeopteryx fossil cast — University of Dundee Museum Collections — CC0 1.0
+  https://sketchfab.com/3d-models/archaeopteryx-fossil-cast-eea4d66eaad34adb80969d9939835d05
+
+models/demo.glb se ha creado para esta aplicación; no representa ningún espécimen.

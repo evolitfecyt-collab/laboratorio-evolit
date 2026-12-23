@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha · Laboratorio virtual de paleontología – EVOLIT</title>
+<meta name="description" content="Ficha de un espécimen con visor 3D y realidad aumentada.">
+<meta name="theme-color" content="#064a55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23064a55'/%3E%3Cpath d='M9 8h14v4H13v2.500h8v4h-8V20h10v4H9z' fill='%23f8f3e6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho"><a class="marca" href="index.html">EVOLIT</a><nav aria-label="Principal"><a href="index.html">Colección</a><a href="profesorado.html">Profesorado</a></nav></div></header>
+<main id="contenido">
+<div class="ancho ficha">
+<div class="titulo"><a class="volver" href="index.html">← Colección</a><h1 id="nombre">Ficha</h1><p class="cientifico" id="cientifico"></p></div>
+<div>
+<div class="escena" id="escena">
+<p class="rotulo-demo" id="rotulo-demo" style="margin:0" hidden><span id="rotulo-texto">MODELO DE DEMOSTRACIÓN. No es el espécimen: es una pieza de prueba para comprobar el visor.</span></p>
+<div style="position:relative;display:flex;flex:1;min-height:0">
+<model-viewer id="visor" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" ar-usdz-max-texture-size="2048" xr-environment
+ camera-controls touch-action="pan-y" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 180deg auto" min-field-of-view="8deg"
+ shadow-intensity="1" shadow-softness="0.8" exposure="1" environment-image="neutral" interaction-prompt="none" auto-rotate-delay="0" rotation-per-second="18deg" a11y='{"front":"de frente","back":"por detrás","left":"lado izquierdo","right":"lado derecho","front-left":"de frente y a la izquierda","front-right":"de frente y a la derecha","back-left":"por detrás y a la izquierda","back-right":"por detrás y a la derecha","upper-front":"de frente, desde arriba","upper-back":"por detrás, desde arriba","upper-left":"lado izquierdo, desde arriba","upper-right":"lado derecho, desde arriba","lower-front":"de frente, desde abajo","lower-back":"por detrás, desde abajo","lower-left":"lado izquierdo, desde abajo","lower-right":"lado derecho, desde abajo","interaction-prompt":"Arrastra o usa las flechas del teclado para girar el modelo"}'><span slot="ar-button" hidden></span></model-viewer>
+<div class="mensaje-visor" id="mensaje-visor" role="alert" hidden></div>
+</div>
+<div class="mandos" role="group" aria-label="Mandos del visor">
+<button type="button" id="acercar">Acercar</button><button type="button" id="alejar">Alejar</button>
+<button type="button" data-vista="0deg 90deg auto">Frente</button><button type="button" data-vista="90deg 90deg auto">Lado</button><button type="button" data-vista="0deg 0deg auto">Arriba</button><button type="button" data-vista="0deg 180deg auto">Abajo</button>
+<button type="button" id="girar" aria-label="Giro continuo" aria-pressed="false">Girar</button><button type="button" id="centrar">Restablecer</button>
+<button type="button" id="completa" class="fin">Pantalla completa</button></div>
+</div>
+<div class="zona-ra"><button type="button" class="boton" id="boton-ra" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 7l5 2.800v5.400L12 18l-5-2.800V9.800zM7 9.800l5 2.700 5-2.700M12 12.500V18M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4"/></svg>Ver en realidad aumentada</button><p id="ra-estado" role="status">Comprobando si este dispositivo admite realidad aumentada…</p></div>
+<details class="ayuda"><summary>Cómo mover el modelo</summary><ul><li><strong>Girar:</strong> arrastra con un dedo o con el ratón.</li><li><strong>Zoom:</strong> pellizca con dos dedos o usa la rueda.</li><li><strong>Desplazar:</strong> arrastra con dos dedos, o con el botón derecho del ratón.</li><li><strong>Teclado:</strong> selecciona el visor y usa las flechas; con Mayús, se desplaza.</li></ul></details>
+</div>
+<div class="panel">
+<section class="pregunta"><h2>Investiga</h2><p id="pregunta"></p></section>
+<section><h2>Datos del espécimen</h2>
+<p class="aviso" id="datos-demo" style="margin-top:12px" hidden>Estos datos corresponden al modelo real previsto, que todavía no está instalado. No describen la pieza de demostración.</p>
+<p class="aviso" id="sin-revisar" style="margin-top:12px" hidden>Datos pendientes de revisión por el profesorado.</p>
+<dl class="datos" id="datos"></dl></section>
+<section><h2 style="margin-bottom:12px">Código QR de esta ficha</h2>
+<div class="qr" id="qr"><div class="codigo" id="qr-codigo"></div><div><p class="url" id="qr-url"></p><div class="acciones"><button type="button" class="boton claro" id="qr-png">Descargar PNG</button><button type="button" class="boton claro" id="qr-svg">Descargar SVG</button></div></div></div>
+<p id="qr-no" hidden>El código QR aparecerá aquí cuando la web esté publicada con una dirección HTTPS.</p></section>
+</div></div>
+</main>
+<footer class="pie-web"><div class="ancho"><p>Proyecto EVOLIT, financiado por la FECYT. Referencia FCT-24-20962.</p><p><a href="LICENCIAS.txt">Licencias y créditos</a></p></div></footer>
+<script>window.addEventListener("error",function(e){if(/config\/especimenes/.test(e.filename||""))window.__errorConfig=e.lineno})</script>
+<script src="config/especimenes.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/vendor/model-viewer.min.js"></script>
+<script src="js/ficha.js"></script>
+</body>
+</html>

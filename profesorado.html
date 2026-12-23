@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profesorado · Laboratorio virtual de paleontología – EVOLIT</title>
+<meta name="description" content="Estado de la colección, códigos QR y preparación de modelos.">
+<meta name="theme-color" content="#064a55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23064a55'/%3E%3Cpath d='M9 8h14v4H13v2.500h8v4h-8V20h10v4H9z' fill='%23f8f3e6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho"><a class="marca" href="index.html">EVOLIT</a><nav aria-label="Principal"><a href="index.html">Colección</a><a href="profesorado.html" aria-current="page">Profesorado</a></nav></div></header>
+<main id="contenido">
+<div class="ancho profesorado">
+<section class="no-imprimir"><h1>Profesorado</h1><p class="intro">Comprueba la colección, descarga los códigos QR y prepara modelos nuevos. Los pasos para publicar la web están en las <a href="INSTRUCCIONES.html">instrucciones</a>.</p>
+<p class="aviso" id="aviso-local" hidden>Has abierto la página desde tu ordenador. Las comprobaciones y los QR funcionarán cuando la web esté publicada.</p><div id="problemas"></div>
+<h2 style="margin:26px 0 14px">Estado de la colección</h2>
+<div class="tabla" tabindex="0" role="region" aria-label="Estado de la colección"><table><thead><tr><th>Ficha</th><th>Modelo GLB</th><th>USDZ para iOS</th><th>Datos</th><th>Revisados</th></tr></thead><tbody id="estado-filas"></tbody></table></div></section>
+<section><h2>Códigos QR</h2><p class="intro no-imprimir">Cada código lleva a la dirección permanente de su ficha. Prueba la realidad aumentada en un móvil real antes de repartirlos.</p>
+<p id="qr-no" class="aviso" hidden>Los códigos aparecerán cuando la web esté publicada con una dirección HTTPS.</p>
+<button type="button" class="boton no-imprimir" id="imprimir">Imprimir todos</button><div class="lista-qr" id="lista-qr"></div></section>
+<section class="no-imprimir"><h2>Preparar un modelo</h2><p class="intro">Ajusta un GLB descargado para que pese menos, se apoye en el suelo y tenga su tamaño real en realidad aumentada. El archivo no sale de tu ordenador. Las licencias «ND» (sin obra derivada) no permiten estos cambios.</p>
+<div class="taller"><form id="taller-form">
+<div><label for="archivo">Archivo GLB</label><input type="file" id="archivo" accept=".glb,model/gltf-binary"></div>
+<div><label for="destino">Ficha a la que pertenece</label><select id="destino"></select></div>
+<div><label for="longitud">Dimensión mayor real, en centímetros</label><input id="longitud" inputmode="decimal" autocomplete="off"><p class="pista">Consúltala en el repositorio o en la colección. Si no la conoces, déjala vacía.</p></div>
+<div><label for="triangulos">Detalle de la malla</label><select id="triangulos"><option value="100000">Ligero (hasta 100.000 triángulos)</option><option value="200000" selected>Equilibrado (hasta 200.000)</option><option value="400000">Alto (hasta 400.000)</option><option value="0">Original, sin reducir</option></select></div>
+<div><label>Orientación</label><div class="acciones"><button type="button" class="boton claro" data-giro="x">Volcar</button><button type="button" class="boton claro" data-giro="y">Girar</button><button type="button" class="boton claro" data-giro="z">Inclinar</button></div><p class="pista">Cada pulsación gira 90°. Deja el modelo mirando hacia ti para que los botones «Frente» y «Lado» coincidan.</p></div>
+<button class="boton" type="submit">Aplicar cambios</button></form>
+<div><div class="escena"><model-viewer id="taller-visor" loading="eager" camera-controls camera-orbit="35deg 72deg auto" shadow-intensity="1" environment-image="neutral" interaction-prompt="none" ar-usdz-max-texture-size="2048" alt="Vista previa del modelo preparado"></model-viewer></div>
+<div class="estado" role="status"><p id="taller-estado">Elige un archivo GLB para empezar.</p></div>
+<div class="acciones" style="margin-top:14px"><button type="button" class="boton" id="bajar-glb" disabled>Descargar GLB</button><button type="button" class="boton claro" id="bajar-usdz" disabled>Descargar USDZ</button><button type="button" class="boton claro" id="bajar-img" disabled>Descargar miniatura</button></div>
+<p class="pista">El GLB y el USDZ van a la carpeta <code>models</code>; la miniatura, a <code>imagenes</code>. Anota los cambios en el campo «modificaciones» de la ficha.</p></div></div></section>
+<section class="no-imprimir"><h2>Realidad aumentada en este dispositivo</h2><p class="intro">Abre esta página en el móvil que quieras comprobar. La prueba definitiva es abrir una ficha y pulsar «Ver en realidad aumentada».</p><ul class="comprob" id="comprob"></ul></section>
+</div>
+</main>
+<footer class="pie-web"><div class="ancho"><p>Proyecto EVOLIT, financiado por la FECYT. Referencia FCT-24-20962.</p><p><a href="LICENCIAS.txt">Licencias y créditos</a></p></div></footer>
+<script>window.addEventListener("error",function(e){if(/config\/especimenes/.test(e.filename||""))window.__errorConfig=e.lineno})</script>
+<script src="config/especimenes.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/vendor/model-viewer.min.js"></script>
+<script src="js/vendor/gltf-tools.min.js"></script>
+<script src="js/profesorado.js"></script>
+</body>
+</html>

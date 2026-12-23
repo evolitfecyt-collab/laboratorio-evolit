@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instrucciones · Laboratorio virtual de paleontología – EVOLIT</title>
+<meta name="description" content="Cómo publicar la web y añadir modelos.">
+<meta name="theme-color" content="#064a55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23064a55'/%3E%3Cpath d='M9 8h14v4H13v2.500h8v4h-8V20h10v4H9z' fill='%23f8f3e6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho"><a class="marca" href="index.html">EVOLIT</a><nav aria-label="Principal"><a href="index.html">Colección</a><a href="profesorado.html">Profesorado</a></nav></div></header>
+<main id="contenido">
+<article class="ancho documento">
+<h1>Instrucciones</h1>
+<p>No hace falta programar ni instalar nada. Necesitas un ordenador, el archivo ZIP y unos quince minutos.</p>
+<h2>1. Publicar la web en GitHub Pages</h2>
+<ol>
+<li>Descomprime el ZIP. Abre la carpeta: verás <code>index.html</code>, <code>css</code>, <code>models</code>…</li>
+<li>Crea una cuenta gratuita en <a href="https://github.com/signup">github.com</a> e inicia sesión.</li>
+<li>Pulsa <strong>+</strong> (arriba a la derecha) y <strong>New repository</strong>. Escribe el nombre <code>laboratorio-evolit</code>, marca <strong>Public</strong> y pulsa <strong>Create repository</strong>.</li>
+<li>En la página que aparece, pulsa <strong>uploading an existing file</strong>.</li>
+<li>Selecciona <strong>todo el contenido</strong> de la carpeta (no la carpeta en sí) y arrástralo a la ventana del navegador. Espera a que termine y pulsa <strong>Commit changes</strong>.</li>
+<li>Entra en <strong>Settings</strong> y después en <strong>Pages</strong>. En <strong>Branch</strong> elige <strong>main</strong>, deja <strong>/ (root)</strong> y pulsa <strong>Save</strong>.</li>
+<li>Espera unos minutos y recarga. Aparecerá la dirección de tu web, parecida a <code>https://tu-usuario.github.io/laboratorio-evolit/</code>.</li>
+</ol>
+<p class="aviso"><strong>Decide el nombre ahora.</strong> Si más adelante cambias el nombre de usuario o del repositorio, cambia la dirección y los QR impresos dejan de funcionar.</p>
+<h3>En un servidor institucional</h3>
+<p>Entrega el ZIP al servicio de informática con este mensaje: «Es una web estática. Hay que descomprimirla en una carpeta pública con HTTPS. No necesita base de datos ni PHP. El servidor debe servir <code>.glb</code> como <code>model/gltf-binary</code>, <code>.usdz</code> como <code>model/vnd.usdz+zip</code> y <code>.wasm</code> como <code>application/wasm</code>. Si se incrusta en otra página, el iframe necesita el permiso <code>xr-spatial-tracking</code>».</p>
+<h2>2. Añadir o sustituir modelos</h2>
+<p>Los cinco modelos iniciales ya están incluidos. Sigue estos pasos solo para añadir otros.</p>
+<ol>
+<li>Crea la ficha nueva como se explica en el apartado 3.</li>
+<li>Busca un modelo con licencia abierta y descárgalo en formato <strong>GLB</strong>. Sketchfab pide una cuenta gratuita a quien descarga, no al alumnado.</li>
+<li>En tu web, entra en <a href="profesorado.html">Profesorado</a> y ve a <strong>Preparar un modelo</strong>. Elige el archivo, la ficha y su tamaño real, y pulsa <strong>Aplicar cambios</strong>.</li>
+<li>Descarga el GLB, el USDZ y la miniatura. Ya llevan el nombre correcto.</li>
+<li>En GitHub, entra en la carpeta <code>models</code>, pulsa <strong>Add file</strong> y <strong>Upload files</strong>, arrastra el GLB y el USDZ y pulsa <strong>Commit changes</strong>. Haz lo mismo con la miniatura en <code>imagenes</code>.</li>
+<li>Espera unos minutos. La ficha mostrará el modelo real y desaparecerá el rótulo de demostración.</li>
+</ol>
+<p>GitHub admite archivos de hasta 25 MB desde el navegador. Para el aula conviene no pasar de 15 MB.</p>
+<h2>3. Corregir una ficha o añadir otra</h2>
+<ol>
+<li>En GitHub, abre <code>config/especimenes.js</code> y pulsa el lápiz.</li>
+<li>Cambia los textos que están entre comillas. Para una ficha nueva, copia la plantilla del final del archivo y pégala donde se indica.</li>
+<li>Cuando hayas cotejado una ficha nueva con su repositorio, cambia <code>datosRevisados: false</code> por <code>datosRevisados: true</code>.</li>
+<li>Pulsa <strong>Commit changes</strong>. La ficha y su QR se crean solos.</li>
+</ol>
+<p>Si la web muestra «No se puede leer la colección», falta una coma o unas comillas en tu último cambio.</p>
+<h2>4. Comprobar la realidad aumentada antes de repartir los QR</h2>
+<p>Haz esta prueba con la web ya publicada y, si puedes, con un Android y un iPhone.</p>
+<ol>
+<li>Escanea el QR con la cámara del móvil. Ábrelo en <strong>Chrome</strong> (Android) o en <strong>Safari</strong> (iPhone y iPad), no dentro de Instagram, WhatsApp u otra aplicación.</li>
+<li>Comprueba que la dirección empieza por <code>https://</code> y que se abre la ficha correcta.</li>
+<li>Gira y amplía el modelo en la pantalla.</li>
+<li>Pulsa <strong>Ver en realidad aumentada</strong> y acepta el uso de la cámara si lo pide.</li>
+<li>Mueve el móvil despacio sobre una mesa o un suelo con luz y textura. Las superficies blancas, brillantes o transparentes dan problemas.</li>
+<li>Cuando aparezca el modelo, camina a su alrededor: debe quedarse fijo en su sitio. Si se mueve contigo, no es realidad aumentada.</li>
+<li>Compara su tamaño con una regla. Si no coincide, prepara de nuevo el modelo con su medida real.</li>
+<li>Repite la prueba con cada modelo y con la red wifi del centro.</li>
+</ol>
+<h3>Si no aparece el botón</h3>
+<ul>
+<li><strong>Android:</strong> usa Chrome y actualiza la aplicación de Google y «Servicios de Google Play para RA». El teléfono debe estar en la <a href="https://developers.google.com/ar/devices">lista de dispositivos compatibles</a>.</li>
+<li><strong>iPhone o iPad:</strong> usa Safari y actualiza iOS.</li>
+<li><strong>Ordenador:</strong> es lo normal. Queda disponible el visor 3D.</li>
+</ul>
+<p>El teléfono puede utilizar para la RA componentes de su propio sistema (de Google o de Apple). El laboratorio no necesita ninguna aplicación propia.</p>
+</article>
+</main>
+<footer class="pie-web"><div class="ancho"><p>Proyecto EVOLIT, financiado por la FECYT. Referencia FCT-24-20962.</p><p><a href="LICENCIAS.txt">Licencias y créditos</a></p></div></footer>
+
+</body>
+</html>
